@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database Service
+  db:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: snake_database
+    environment:
+      POSTGRES_DB: snakegame
+      POSTGRES_USER: snakeuser
+      POSTGRES_PASSWORD: snakepass123
+      POSTGRES_HOST_AUTH_METHOD: md5
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    networks:
+      - snake_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snakeuser -d snakegame"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # FastAPI Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: snake_backend
+    environment:
+      DATABASE_URL: postgresql://snakeuser:snakepass123@db:5432/snakegame
+      POSTGRES_USER: snakeuser
+      POSTGRES_PASSWORD: snakepass123
+      POSTGRES_DB: snakegame
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - snake_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  # React Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: snake_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - snake_network
+    restart: unless-stopped
+
+networks:
+  snake_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,144 @@
+================================================================================
+                        SNAKE GAME - SPIELANLEITUNG
+================================================================================
+
+VORAUSSETZUNGEN
+---------------
+Um das Snake-Spiel zu starten, benötigst du:
+
+✓ Docker Desktop installiert und gestartet
+  - Download: https://www.docker.com/products/docker-desktop
+  - Status: Der Wal-Icon muss grün sein (Docker läuft)
+
+✓ Webbrowser (einer der folgenden)
+  - Google Chrome (empfohlen)
+  - Mozilla Firefox
+  - Microsoft Edge
+  - Safari
+
+✓ Mindestens 2 GB freier RAM
+✓ Internetverbindung (nur beim ersten Start für Docker-Images)
+
+
+SPIEL STARTEN
+-------------
+1. Docker Desktop öffnen und warten bis es läuft (grüner Wal-Icon)
+
+2. Terminal/PowerShell öffnen im Projektordner:
+   C:\Users\[Benutzername]\Desktop\Snake
+
+3. Alle Services starten:
+   docker-compose up -d --build
+
+4. Warten 2-3 Minuten (beim ersten Start, danach nur ~30 Sekunden)
+
+5. Browser öffnen und aufrufen:
+   http://localhost
+
+6. Spiel starten mit Pfeiltasten!
+
+
+SPIEL BEENDEN
+-------------
+• Im Terminal: Strg+C (wenn docker-compose im Vordergrund läuft)
+• Oder: docker-compose down
+
+
+SPIELZIEL
+----------
+Steuere die Schlange über das Spielfeld und sammle so viele Futterstücke wie
+möglich ein. Mit jedem Futterstück wächst die Schlange und dein Score erhöht
+sich. Versuche, den höchsten Score zu erreichen!
+
+
+STEUERUNG
+---------
+Verwende die Pfeiltasten ODER WASD auf deiner Tastatur:
+
+  ↑ / W  Nach oben        - Schlange bewegt sich nach oben
+  ↓ / S  Nach unten       - Schlange bewegt sich nach unten
+  ← / A  Nach links       - Schlange bewegt sich nach links
+  → / D  Nach rechts      - Schlange bewegt sich nach rechts
+
+WICHTIG: Die Schlange bewegt sich kontinuierlich in die gewählte Richtung.
+         Du musst nur die Richtung ändern, nicht ständig drücken!
+
+
+SPIELREGELN
+-----------
+1. Die Schlange bewegt sich automatisch vorwärts
+
+2. Sammle die grünen Futterstücke (●) ein:
+   - Jedes Futterstück lässt die Schlange um ein Segment wachsen
+   - Dein Score erhöht sich pro Futterstück
+
+3. GAME OVER tritt ein, wenn:
+   ✗ Die Schlange gegen eine Wand stößt
+   ✗ Die Schlange sich selbst beißt (in den eigenen Körper läuft)
+
+4. Nach Game Over:
+   - Gib deinen Namen ein
+   - Dein Score wird in der Highscore-Liste gespeichert
+   - Drücke "Neues Spiel" um nochmal zu spielen
+
+
+PUNKTESYSTEM
+------------
+• 10 Punkte pro Futterstück
+• Je länger die Schlange, desto schwieriger wird das Spiel
+• Die Geschwindigkeit bleibt konstant
+
+
+HIGHSCORE-LISTE
+---------------
+Die Top 10 Spieler werden auf der rechten Seite angezeigt:
+- Name des Spielers
+- Erreichter Score
+- Datum und Uhrzeit
+
+Dein Ziel: In die Top 10 kommen!
+
+
+TIPPS & TRICKS
+--------------
+🎯 Tipp 1: Plane voraus
+   Denke nicht nur an die nächste Bewegung, sondern plane mehrere Schritte
+   im Voraus, besonders wenn die Schlange länger wird.
+
+🎯 Tipp 2: Nutze das ganze Spielfeld
+   Bleibe nicht nur in einer Ecke - nutze den gesamten verfügbaren Platz.
+
+🎯 Tipp 3: Vorsicht bei langen Schlangen
+   Je länger die Schlange, desto leichter läufst du in deinen eigenen Körper.
+   Halte Abstand zu dir selbst!
+
+🎯 Tipp 4: Keine Panik
+   Ruhig bleiben - hastige Bewegungen führen oft zu Fehlern.
+
+🎯 Tipp 5: Üben, üben, üben
+   Je mehr du spielst, desto besser wirst du. Die Reaktionszeit verbessert
+   sich mit der Zeit.
+
+
+TECHNISCHE HINWEISE
+-------------------
+• Das Spiel läuft im Browser unter: http://localhost
+• Mindest-Browsergröße: 800x600 Pixel empfohlen
+• Kompatibel mit: Chrome, Firefox, Edge, Safari
+
+
+PROBLEME?
+---------
+Falls das Spiel nicht lädt oder Fehler auftreten:
+1. Seite neu laden (F5 oder Strg+F5)
+2. Browser-Cache leeren
+3. Docker-Container prüfen: docker ps
+4. Siehe DEVELOPMENT.md für technische Details
+
+
+================================================================================
+                            VIEL SPASS BEIM SPIELEN!
+================================================================================
+
+Version: 1.0.0
+Entwickelt: Dezember 2025

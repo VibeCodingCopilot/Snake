@@ -1,0 +1,115 @@
+.highscore-list {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.highscore-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.no-scores {
+  text-align: center;
+  padding: 3rem 1rem;
+  opacity: 0.7;
+}
+
+.no-scores p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.scores {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.score-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.score-item:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.score-item.top-three {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.rank {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffd700;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.top-three .rank {
+  font-size: 1.8rem;
+}
+
+.player-info {
+  flex: 1;
+}
+
+.player-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.score-date {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ff88;
+  min-width: 4rem;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .highscore-list {
+    padding: 1.5rem;
+  }
+
+  .highscore-title {
+    font-size: 1.5rem;
+  }
+
+  .score-item {
+    padding: 0.8rem;
+  }
+
+  .rank {
+    font-size: 1.2rem;
+    min-width: 2.5rem;
+  }
+
+  .player-name {
+    font-size: 1rem;
+  }
+
+  .score-value {
+    font-size: 1.2rem;
+  }
+}
